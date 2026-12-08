@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>quant-wheels · 曲线组件</title>
+<script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+<script src="curve.js"></script>
+<style>
+  body{margin:0;background:#0e1117;color:#d1d4dc;font:14px/1.7 -apple-system,"PingFang SC",sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 16px}
+  h1{font-size:20px;margin:0 0 4px}
+  p{color:#8b949e;font-size:12px;margin:0 0 16px}
+  .bar{display:flex;gap:8px;margin-bottom:12px}
+  button{background:transparent;border:1px solid #2a2e39;color:#8b949e;border-radius:6px;padding:6px 14px;font-size:13px;cursor:pointer}
+  button.on{background:#2a2e39;color:#d1d4dc}
+  #chart{height:320px;background:#1e222d;border:1px solid #2a2e39;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>曲线组件</h1>
+  <p>北京时间 · 十字光标 · 盈亏零轴 —— 打开 <code>web/demo.html</code> 直接看</p>
+  <div class="bar">
+    <button id="btn-equity" class="on">权益</button>
+    <button id="btn-pnl">盈亏</button>
+  </div>
+  <div id="chart"></div>
+</div>
+<script>
+const chart = Curve.create(document.getElementById('chart'));
+let points = [];
+let mode = 'equity';
+
+fetch('../examples/data/equity_demo.json')
+  .then(r => r.json())
+  .then(d => {
+    points = d;
+    Curve.setData(chart, points, { mode, baseline: points[0].v });
+  });
+
+document.getElementById('btn-equity').onclick = () => {
+  mode = 'equity';
+  document.getElementById('btn-equity').classList.add('on');
+  document.getElementById('btn-pnl').classList.remove('on');
+  Curve.setData(chart, points, { mode, baseline: points[0].v });
+};
+document.getElementById('btn-pnl').onclick = () => {
+  mode = 'pnl';
+  document.getElementById('btn-pnl').classList.add('on');
+  document.getElementById('btn-equity').classList.remove('on');
+  Curve.setData(chart, points, { mode, baseline: points[0].v });
+};
+</script>
+</body>
+</html>

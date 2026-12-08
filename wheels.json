@@ -1,0 +1,81 @@
+{
+ "version": "0.1.0",
+ "wheels": [
+  {
+   "need": "读行情数据/避免读错文件",
+   "module": "quant_wheels.data.read",
+   "example": "examples/demo.py"
+  },
+  {
+   "need": "数据完整性检查",
+   "module": "quant_wheels.qa.check_rows",
+   "example": "examples/demo.py"
+  },
+  {
+   "need": "计算年化/回撤/Calmar/夏普",
+   "module": "quant_wheels.metrics.stats",
+   "example": "examples/demo.py"
+  },
+  {
+   "need": "按时间段切片对比",
+   "module": "quant_wheels.metrics.segments",
+   "example": "examples/demo.py"
+  },
+  {
+   "need": "统计开仓次数",
+   "module": "quant_wheels.metrics.count_trades",
+   "example": "examples/demo.py"
+  },
+  {
+   "need": "输出可比较的结果表",
+   "module": "quant_wheels.report.block_table",
+   "example": "examples/demo.py"
+  },
+  {
+   "need": "完整分析报告",
+   "module": "quant_wheels.report.full_report",
+   "example": "examples/demo.py"
+  },
+  {
+   "need": "画净值/盈亏曲线（带十字光标）",
+   "module": "web/curve.js",
+   "example": "web/demo.html"
+  },
+  {
+   "need": "块评估（信号→标准结果）",
+   "module": "quant_wheels.qeval.evaluate",
+   "example": "examples/demo2_pipeline.py"
+  },
+  {
+   "need": "组合搜索",
+   "module": "quant_wheels.combo.search",
+   "example": "examples/demo2_pipeline.py"
+  },
+  {
+   "need": "walk-forward/自助回撤/DSR",
+   "module": "quant_wheels.validate.all_checks",
+   "example": "examples/demo2_pipeline.py"
+  }
+ ],
+ "conventions": {
+  "bar": {
+   "t": "毫秒时间戳",
+   "open": "float",
+   "high": "float",
+   "low": "float",
+   "close": "float",
+   "volume": "float"
+  },
+  "catalog": "数据根目录下的 catalog.json",
+  "csv": "time,open,high,low,close,volume",
+  "annualization": "按日历跨度折年，不是观测数/365",
+  "trade_count": "开仓次数（0→±1 或反手）"
+ },
+ "do_not_reimplement": [
+  "数据读取",
+  "指标计算",
+  "结果表格",
+  "年化口径",
+  "交易数口径"
+ ]
+}
